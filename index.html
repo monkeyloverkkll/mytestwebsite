@@ -1,298 +1,276 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090910">
-  <title>Nova - Accounts</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova - Home</title>
 
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #090910;
-      font-family: Arial, sans-serif;
-      color: white;
-      padding: 20px;
-    }
+        html {
+            scroll-behavior: smooth;
+        }
 
-    .container {
-      width: min(100%, 410px);
-      background: #14141f;
-      border: 1px solid #29293b;
-      border-radius: 18px;
-      padding: 35px;
-      box-shadow: 0 15px 50px #0008;
-    }
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b0b12;
+            color: white;
+        }
 
-    .logo {
-      text-align: center;
-      font-size: 32px;
-      font-weight: bold;
-      color: #a78bfa;
-      margin-bottom: 10px;
-    }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            border-bottom: 1px solid #22222e;
+        }
 
-    .subtitle {
-      color: #999;
-      text-align: center;
-      margin-bottom: 30px;
-    }
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #a78bfa;
+        }
 
-    input {
-      width: 100%;
-      padding: 15px;
-      margin-bottom: 15px;
-      background: #20202d;
-      color: white;
-      border: 1px solid #363647;
-      border-radius: 9px;
-      outline: none;
-      font-size: 15px;
-    }
+        nav a {
+            color: #aaa;
+            text-decoration: none;
+            margin-left: 25px;
+            transition: 0.3s;
+        }
 
-    input:focus {
-      border-color: #a78bfa;
-      box-shadow: 0 0 0 3px #a78bfa33;
-    }
+        nav a:hover {
+            color: white;
+        }
 
-    button {
-      width: 100%;
-      padding: 14px;
-      margin-top: 10px;
-      border: none;
-      border-radius: 9px;
-      background: #8b5cf6;
-      color: white;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: background 0.2s, opacity 0.2s;
-    }
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 50px 20px;
+        }
 
-    button:hover:not(:disabled) { background: #7542df; }
-    button:disabled { cursor: wait; opacity: 0.65; }
+        .tag {
+            color: #c4b5fd;
+            background: #1c1830;
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
 
-    .secondary { background: transparent; color: #b9a3ff; }
-    .secondary:hover:not(:disabled) { background: #242034; }
+        h1 {
+            font-size: clamp(40px, 7vw, 75px);
+            max-width: 850px;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
 
-    #message {
-      min-height: 20px;
-      color: #ff9999;
-      text-align: center;
-      margin-top: 18px;
-      font-size: 13px;
-      overflow-wrap: anywhere;
-    }
+        h1 span {
+            color: #a78bfa;
+        }
 
-    #account {
-      display: none;
-      text-align: center;
-    }
+        .description {
+            color: #9999aa;
+            font-size: 18px;
+            max-width: 550px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
 
-    #userEmail {
-      color: #aaa;
-      margin: 20px 0;
-      overflow-wrap: anywhere;
-    }
-  </style>
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            padding: 15px 28px;
+            border-radius: 10px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .primary {
+            background: #8b5cf6;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #7c3aed;
+            transform: translateY(-3px);
+        }
+
+        .secondary {
+            background: #1c1c28;
+            color: white;
+            border: 1px solid #333344;
+        }
+
+        .secondary:hover {
+            background: #29293a;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 25px 100px;
+        }
+
+        .card {
+            background: #13131d;
+            border: 1px solid #252532;
+            border-radius: 16px;
+            padding: 30px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #8b5cf6;
+        }
+
+        .icon {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #9999aa;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+            border-top: 1px solid #22222e;
+        }
+
+        @media (max-width: 700px) {
+            nav {
+                padding: 20px;
+            }
+
+            nav a {
+                margin-left: 12px;
+                font-size: 14px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .description {
+                font-size: 16px;
+            }
+        }
+    </style>
 </head>
 
 <body>
-  <main class="container">
-    <section id="auth" aria-labelledby="subtitle">
-      <div class="logo" aria-label="Nova">NOVA.</div>
-      <p class="subtitle" id="subtitle">Create your account</p>
 
-      <form id="authForm">
-        <label for="email" hidden>Email address</label>
-        <input
-          type="email"
-          id="email"
-          placeholder="Email address"
-          autocomplete="email"
-          required
-        >
+    <nav>
+        <div class="logo">NOVA.</div>
 
-        <label for="password" hidden>Password</label>
-        <input
-          type="password"
-          id="password"
-          placeholder="Password (at least 6 characters)"
-          autocomplete="new-password"
-          minlength="6"
-          required
-        >
+        <div>
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+        </div>
+    </nav>
 
-        <button type="submit" id="mainButton">Create Account</button>
-      </form>
+    <section class="hero" id="home">
 
-      <button class="secondary" id="switchButton" type="button">
-        Already have an account? Login
-      </button>
+        <div class="tag">A new way to create</div>
 
-      <p id="message" role="alert" aria-live="polite"></p>
+        <h1>
+            Build something <span>amazing.</span>
+        </h1>
+
+        <p class="description">
+            Welcome to Nova, a modern digital experience
+            designed to help you explore new ideas,
+            create amazing things, and get inspired.
+        </p>
+
+        <div class="buttons">
+
+            <button class="primary"
+                onclick="window.location.href='signup.html'">
+                Get Started →
+            </button>
+
+            <button class="secondary"
+                onclick="scrollToFeatures()">
+                Learn More
+            </button>
+
+        </div>
+
     </section>
 
-    <section id="account" aria-labelledby="accountHeading">
-      <div class="logo" aria-label="Nova">NOVA.</div>
-      <h2 id="accountHeading">Welcome!</h2>
-      <p id="userEmail"></p>
-      <button id="logout" type="button">Log Out</button>
+    <section class="features" id="features">
+
+        <div class="card">
+            <div class="icon">✦</div>
+            <h2>Modern Design</h2>
+            <p>
+                A clean and beautiful interface
+                that looks great on any screen.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚡</div>
+            <h2>Fast Performance</h2>
+            <p>
+                Lightweight code that loads quickly
+                without unnecessary libraries.
+            </p>
+        </div>
+
+        <div class="card" id="about">
+            <div class="icon">◇</div>
+            <h2>Easy to Customize</h2>
+            <p>
+                Change the colors, text, and layout
+                to make this website your own.
+            </p>
+        </div>
+
     </section>
-  </main>
 
-  <script type="module">
-    import { initializeApp } from
-      "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+    <footer>
+        © 2026 Nova. All rights reserved.
+    </footer>
 
-    import {
-      getAuth,
-      createUserWithEmailAndPassword,
-      signInWithEmailAndPassword,
-      signOut,
-      onAuthStateChanged
-    } from
-      "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyD5XYNYNEs-TjqdYH8ptJuUVlF3r6m5JTE",
-      authDomain: "mytestwebsite6767.firebaseapp.com",
-      projectId: "mytestwebsite6767",
-      storageBucket: "mytestwebsite6767.firebasestorage.app",
-      messagingSenderId: "836661798556",
-      appId: "1:836661798556:web:f63793453618f438ba6f59",
-      measurementId: "G-XSF0D7TY02"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-
-    const authForm = document.getElementById("authForm");
-    const email = document.getElementById("email");
-    const password = document.getElementById("password");
-    const message = document.getElementById("message");
-    const mainButton = document.getElementById("mainButton");
-    const switchButton = document.getElementById("switchButton");
-    const subtitle = document.getElementById("subtitle");
-
-    let isLogin = false;
-    let busy = false;
-
-    switchButton.addEventListener("click", () => {
-      isLogin = !isLogin;
-      subtitle.textContent = isLogin
-        ? "Login to your account"
-        : "Create your account";
-
-      mainButton.textContent = isLogin ? "Login" : "Create Account";
-      switchButton.textContent = isLogin
-        ? "Need an account? Sign up"
-        : "Already have an account? Login";
-
-      password.autocomplete = isLogin ? "current-password" : "new-password";
-      message.textContent = "";
-      email.focus();
-    });
-
-    authForm.addEventListener("submit", async event => {
-      event.preventDefault();
-      if (busy) return;
-
-      const userEmail = email.value.trim();
-      const userPassword = password.value;
-
-      message.textContent = "";
-
-      if (!userEmail || !userPassword) {
-        message.textContent = "Please fill in both fields.";
-        return;
-      }
-
-      if (!email.checkValidity()) {
-        message.textContent = "Please enter a valid email.";
-        return;
-      }
-
-      if (userPassword.length < 6) {
-        message.textContent =
-          "Password must have at least 6 characters.";
-        return;
-      }
-
-      busy = true;
-      mainButton.disabled = true;
-      mainButton.textContent =
-        isLogin ? "Logging in..." : "Creating account...";
-
-      try {
-        if (isLogin) {
-          await signInWithEmailAndPassword(
-            auth,
-            userEmail,
-            userPassword
-          );
-        } else {
-          await createUserWithEmailAndPassword(
-            auth,
-            userEmail,
-            userPassword
-          );
+    <script>
+        function scrollToFeatures() {
+            document.getElementById("features").scrollIntoView({
+                behavior: "smooth"
+            });
         }
-      } catch (error) {
-        const errors = {
-          "auth/email-already-in-use":
-            "This email already has an account.",
-          "auth/invalid-email":
-            "Please enter a valid email.",
-          "auth/weak-password":
-            "Your password is too weak.",
-          "auth/invalid-credential":
-            "Incorrect email or password.",
-          "auth/too-many-requests":
-            "Too many attempts. Try again later.",
-          "auth/network-request-failed":
-            "Network error. Check your connection.",
-          "auth/user-disabled":
-            "This account has been disabled."
-        };
+    </script>
 
-        message.textContent =
-          errors[error.code] || "Authentication failed. Please try again.";
-      } finally {
-        busy = false;
-        mainButton.disabled = false;
-        mainButton.textContent = isLogin ? "Login" : "Create Account";
-      }
-    });
-
-    document.getElementById("logout").addEventListener("click", async () => {
-      try {
-        await signOut(auth);
-      } catch (error) {
-        message.textContent =
-          "Unable to log out. Please try again.";
-      }
-    });
-
-    onAuthStateChanged(auth, user => {
-      const authPanel = document.getElementById("auth");
-      const accountPanel = document.getElementById("account");
-
-      if (user) {
-        authPanel.style.display = "none";
-        accountPanel.style.display = "block";
-        document.getElementById("userEmail").textContent =
-          "Logged in as: " + (user.email || "unknown user");
-        password.value = "";
-      } else {
-        authPanel.style.display = "block";
-        accountPanel.style.display = "none";
-      }
-    });
-  </script>
 </body>
 </html>
