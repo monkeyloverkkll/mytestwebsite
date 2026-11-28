@@ -2,284 +2,320 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nova - Modern Website</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova - Accounts</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        html {
-            scroll-behavior: smooth;
-        }
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #090910;
+    font-family: Arial, sans-serif;
+    color: white;
+    padding: 20px;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #0b0b12;
-            color: white;
-            min-height: 100vh;
-        }
+.container {
+    width: 100%;
+    max-width: 410px;
+    background: #14141f;
+    border: 1px solid #29293b;
+    border-radius: 18px;
+    padding: 35px;
+    box-shadow: 0 15px 50px #0008;
+}
 
-        /* Navigation */
+.logo {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    color: #a78bfa;
+    margin-bottom: 10px;
+}
 
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 25px 8%;
-            border-bottom: 1px solid #22222e;
-        }
+.subtitle {
+    color: #999;
+    text-align: center;
+    margin-bottom: 30px;
+}
 
-        .logo {
-            font-size: 25px;
-            font-weight: bold;
-            color: #a78bfa;
-        }
+input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    background: #20202d;
+    color: white;
+    border: 1px solid #363647;
+    border-radius: 9px;
+    outline: none;
+    font-size: 15px;
+}
 
-        nav a {
-            color: #aaa;
-            text-decoration: none;
-            margin-left: 25px;
-            transition: 0.3s;
-        }
+input:focus {
+    border-color: #a78bfa;
+}
 
-        nav a:hover {
-            color: white;
-        }
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 9px;
+    background: #8b5cf6;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
 
-        /* Main section */
+button:hover {
+    background: #7542df;
+}
 
-        .hero {
-            min-height: 80vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 50px 20px;
-        }
+.secondary {
+    background: transparent;
+    color: #b9a3ff;
+}
 
-        .tag {
-            color: #c4b5fd;
-            background: #1c1830;
-            padding: 10px 18px;
-            border-radius: 30px;
-            font-size: 14px;
-            margin-bottom: 25px;
-        }
+.secondary:hover {
+    background: #242034;
+}
 
-        h1 {
-            font-size: clamp(40px, 7vw, 75px);
-            max-width: 850px;
-            line-height: 1.1;
-            margin-bottom: 25px;
-        }
+#message {
+    color: #ff9999;
+    text-align: center;
+    margin-top: 18px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
 
-        h1 span {
-            color: #a78bfa;
-        }
+#account {
+    display: none;
+    text-align: center;
+}
 
-        .description {
-            color: #9999aa;
-            font-size: 18px;
-            max-width: 550px;
-            line-height: 1.7;
-            margin-bottom: 35px;
-        }
+#userEmail {
+    color: #aaa;
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+}
 
-        .buttons {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        button {
-            padding: 15px 28px;
-            border-radius: 10px;
-            border: none;
-            font-size: 16px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .primary {
-            background: #8b5cf6;
-            color: white;
-        }
-
-        .primary:hover {
-            background: #7c3aed;
-            transform: translateY(-3px);
-        }
-
-        .secondary {
-            background: #1c1c28;
-            color: white;
-            border: 1px solid #333344;
-        }
-
-        .secondary:hover {
-            background: #29293a;
-        }
-
-        /* Feature cards */
-
-        .features {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 30px 25px 100px;
-        }
-
-        .card {
-            background: #13131d;
-            border: 1px solid #252532;
-            border-radius: 16px;
-            padding: 30px;
-            transition: 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-6px);
-            border-color: #8b5cf6;
-        }
-
-        .icon {
-            font-size: 30px;
-            margin-bottom: 20px;
-        }
-
-        .card h2 {
-            font-size: 21px;
-            margin-bottom: 12px;
-        }
-
-        .card p {
-            color: #9999aa;
-            line-height: 1.7;
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px;
-            color: #777;
-            border-top: 1px solid #22222e;
-        }
-
-        /* Mobile layout */
-
-        @media (max-width: 700px) {
-            nav {
-                padding: 20px;
-            }
-
-            nav a {
-                margin-left: 12px;
-                font-size: 14px;
-            }
-
-            .features {
-                grid-template-columns: 1fr;
-            }
-
-            .description {
-                font-size: 16px;
-            }
-        }
-    </style>
+#loading {
+    text-align: center;
+    color: #aaa;
+    margin-top: 15px;
+}
+</style>
 </head>
 
 <body>
 
-    <nav>
+<div class="container">
+
+    <div id="auth">
         <div class="logo">NOVA.</div>
+        <p class="subtitle" id="subtitle">Create your account</p>
 
-        <div>
-            <a href="#home">Home</a>
-            <a href="#features">Features</a>
-            <a href="#about">About</a>
-        </div>
-    </nav>
+        <input
+            type="email"
+            id="email"
+            placeholder="Email address"
+            autocomplete="email"
+        >
 
-    <section class="hero" id="home">
+        <input
+            type="password"
+            id="password"
+            placeholder="Password (at least 6 characters)"
+            autocomplete="new-password"
+        >
 
-        <div class="tag">A new way to create</div>
+        <button id="mainButton">Create Account</button>
 
-        <h1>
-            Build something <span>amazing.</span>
-        </h1>
+        <button class="secondary" id="switchButton">
+            Already have an account? Login
+        </button>
 
-        <p class="description">
-            Welcome to Nova, a modern digital experience
-            designed to help you explore new ideas,
-            create amazing things, and get inspired.
-        </p>
+        <p id="message"></p>
+        <p id="loading"></p>
+    </div>
 
-        <div class="buttons">
-            <button class="primary" onclick="showMessage()">
-                Get Started →
-            </button>
+    <div id="account">
+        <div class="logo">NOVA.</div>
+        <h2>Welcome!</h2>
+        <p id="userEmail"></p>
+        <button id="logout">Log Out</button>
+    </div>
 
-            <button class="secondary" onclick="scrollToFeatures()">
-                Learn More
-            </button>
-        </div>
+</div>
 
-    </section>
+<script type="module">
 
-    <section class="features" id="features">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 
-        <div class="card">
-            <div class="icon">✦</div>
-            <h2>Modern Design</h2>
-            <p>
-                A clean and beautiful interface
-                that looks great on any screen.
-            </p>
-        </div>
+import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
-        <div class="card">
-            <div class="icon">⚡</div>
-            <h2>Fast Performance</h2>
-            <p>
-                Lightweight code that loads quickly
-                without unnecessary libraries.
-            </p>
-        </div>
+// Firebase configuration
 
-        <div class="card" id="about">
-            <div class="icon">◇</div>
-            <h2>Easy to Customize</h2>
-            <p>
-                Change the colors, text, and layout
-                to make this website your own.
-            </p>
-        </div>
+const firebaseConfig = {
+    apiKey: "AIzaSyD5XYNYNEs-TjqdYH8ptJuUVlF3r6m5JTE",
+    authDomain: "mytestwebsite6767.firebaseapp.com",
+    projectId: "mytestwebsite6767",
+    storageBucket: "mytestwebsite6767.firebasestorage.app",
+    messagingSenderId: "836661798556",
+    appId: "1:836661798556:web:f63793453618f438ba6f59",
+    measurementId: "G-XSF0D7TY02"
+};
 
-    </section>
+// Initialize Firebase
 
-    <footer>
-        © 2026 Nova. All rights reserved.
-    </footer>
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 
-    <script>
-        function showMessage() {
-            alert("Welcome to Nova!");
+// Elements
+
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const message = document.getElementById("message");
+const loading = document.getElementById("loading");
+const mainButton = document.getElementById("mainButton");
+const switchButton = document.getElementById("switchButton");
+
+let isLogin = false;
+let busy = false;
+
+// Switch between login and registration
+
+switchButton.addEventListener("click", () => {
+    isLogin = !isLogin;
+
+    document.getElementById("subtitle").textContent =
+        isLogin ? "Login to your account" : "Create your account";
+
+    mainButton.textContent =
+        isLogin ? "Login" : "Create Account";
+
+    switchButton.textContent =
+        isLogin
+        ? "Need an account? Sign up"
+        : "Already have an account? Login";
+
+    message.textContent = "";
+});
+
+// Registration and login
+
+mainButton.addEventListener("click", async () => {
+
+    if (busy) return;
+
+    const userEmail = email.value.trim();
+    const userPassword = password.value;
+
+    message.textContent = "";
+
+    if (!userEmail || !userPassword) {
+        message.textContent = "Please fill in both fields.";
+        return;
+    }
+
+    if (userPassword.length < 6) {
+        message.textContent = "Password must have at least 6 characters.";
+        return;
+    }
+
+    busy = true;
+    mainButton.disabled = true;
+    loading.textContent = "Please wait...";
+
+    try {
+
+        if (isLogin) {
+            await signInWithEmailAndPassword(
+                auth,
+                userEmail,
+                userPassword
+            );
+        } else {
+            await createUserWithEmailAndPassword(
+                auth,
+                userEmail,
+                userPassword
+            );
         }
 
-        function scrollToFeatures() {
-            document.getElementById("features").scrollIntoView({
-                behavior: "smooth"
-            });
-        }
-    </script>
+    } catch (error) {
+
+        const errors = {
+            "auth/email-already-in-use":
+                "This email already has an account.",
+            "auth/invalid-email":
+                "Please enter a valid email.",
+            "auth/weak-password":
+                "Your password is too weak.",
+            "auth/invalid-credential":
+                "Incorrect email or password.",
+            "auth/too-many-requests":
+                "Too many attempts. Try again later.",
+            "auth/network-request-failed":
+                "Network error. Check your connection."
+        };
+
+        message.textContent =
+            errors[error.code] || error.message;
+
+    } finally {
+        busy = false;
+        mainButton.disabled = false;
+        loading.textContent = "";
+    }
+});
+
+// Logout
+
+document.getElementById("logout").addEventListener("click", async () => {
+    try {
+        await signOut(auth);
+    } catch (error) {
+        message.textContent = error.message;
+    }
+});
+
+// Check login state
+
+onAuthStateChanged(auth, user => {
+
+    if (user) {
+        document.getElementById("auth").style.display = "none";
+        document.getElementById("account").style.display = "block";
+
+        document.getElementById("userEmail").textContent =
+            "Logged in as: " + user.email;
+
+    } else {
+        document.getElementById("auth").style.display = "block";
+        document.getElementById("account").style.display = "none";
+    }
+});
+
+</script>
 
 </body>
 </html>
