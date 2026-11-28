@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #09090f;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 400px;
+    padding: 35px;
+    background: #14141e;
+    border: 1px solid #292938;
+    border-radius: 16px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #9292a5;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 20px;
+    border: 1px solid #333344;
+    border-radius: 8px;
+    background: #0c0c14;
+    color: white;
+    outline: none;
+}
+
+input:focus {
+    border-color: #7777ff;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #6666ff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5555dd;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 22px;
+    color: #9999aa;
+    font-size: 14px;
+}
+
+a {
+    color: #8888ff;
+    text-decoration: none;
+}
+
+#message {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Create account</h1>
+<p class="subtitle">Join us today.</p>
+
+<form id="signupForm">
+
+<label>Username</label>
+<input type="text" id="username" placeholder="Enter username" required minlength="3">
+
+<label>Email</label>
+<input type="email" id="email" placeholder="Enter email" required>
+
+<label>Password</label>
+<input type="password" id="password" placeholder="Create password" required minlength="8">
+
+<label>Confirm password</label>
+<input type="password" id="confirmPassword" placeholder="Confirm password" required>
+
+<button type="submit">Create account</button>
+
+</form>
+
+<p id="message"></p>
+
+<div class="footer">
+Already have an account? <a href="login.html">Log in</a>
+<br><br>
+<a href="index.html">Back to home</a>
+</div>
+
+</div>
+
+<script>
+document.getElementById("signupForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const message = document.getElementById("message");
+
+    if (password !== confirmPassword) {
+        message.style.color = "#ff5555";
+        message.textContent = "Passwords do not match.";
+        return;
+    }
+
+    message.style.color = "#ffcc66";
+    message.textContent = "Sign-up UI works, but account creation needs a secure backend.";
+});
+</script>
+
+</body>
+</html>
