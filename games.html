@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyTestWebsite - Games</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #09090f;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    height: 75px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #292938;
+    background: #11111a;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #8888ff;
+}
+
+.user {
+    color: #aaaabd;
+    font-size: 14px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 17px;
+    color: white;
+    background: #6666ff;
+}
+
+button:hover {
+    background: #5555dd;
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 45px 25px;
+}
+
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #9292a5;
+}
+
+.search {
+    width: 100%;
+    max-width: 450px;
+    padding: 14px;
+    background: #14141e;
+    border: 1px solid #333344;
+    border-radius: 9px;
+    color: white;
+    outline: none;
+    margin: 25px 0;
+}
+
+.search:focus {
+    border-color: #7777ff;
+}
+
+.categories {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.categories button {
+    background: #1c1c2a;
+}
+
+.categories button.active {
+    background: #6666ff;
+}
+
+.section-title {
+    margin-bottom: 20px;
+    font-size: 23px;
+}
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.game {
+    background: #14141e;
+    border: 1px solid #292938;
+    border-radius: 13px;
+    overflow: hidden;
+    transition: .2s;
+}
+
+.game:hover {
+    transform: translateY(-5px);
+    border-color: #6666ff;
+}
+
+.game-image {
+    height: 145px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    background: linear-gradient(135deg, #25254b, #17172b);
+}
+
+.game-info {
+    padding: 17px;
+}
+
+.game-info h3 {
+    margin-bottom: 8px;
+}
+
+.game-info p {
+    color: #9292a5;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.play {
+    width: 100%;
+}
+
+footer {
+    text-align: center;
+    color: #666677;
+    padding: 35px;
+    border-top: 1px solid #292938;
+    margin-top: 60px;
+}
+
+.empty {
+    color: #9292a5;
+    display: none;
+    padding: 25px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MyTestWebsite</div>
+
+    <div>
+        <span class="user" id="username">Loading...</span>
+        <button id="logoutButton">Log out</button>
+    </div>
+</header>
+
+<main>
+
+    <section class="welcome">
+        <h1>Welcome to Games</h1>
+        <p>Choose a game and have fun.</p>
+    </section>
+
+    <input
+        class="search"
+        id="search"
+        type="text"
+        placeholder="Search games..."
+    >
+
+    <div class="categories">
+        <button class="active" data-category="all">All</button>
+        <button data-category="arcade">Arcade</button>
+        <button data-category="puzzle">Puzzle</button>
+        <button data-category="casual">Casual</button>
+    </div>
+
+    <h2 class="section-title">Explore games</h2>
+
+    <section class="games" id="games">
+
+        <article class="game" data-category="arcade">
+            <div class="game-image">🐍</div>
+            <div class="game-info">
+                <h3>Snake</h3>
+                <p>Collect food and grow your snake.</p>
+                <button class="play" onclick="location.href='games/snake.html'">
+                    Play
+                </button>
+            </div>
+        </article>
+
+        <article class="game" data-category="puzzle">
+            <div class="game-image">⭕</div>
+            <div class="game-info">
+                <h3>Tic Tac Toe</h3>
+                <p>Challenge yourself in this classic game.</p>
+                <button class="play" onclick="location.href='games/tictactoe.html'">
+                    Play
+                </button>
+            </div>
+        </article>
+
+        <article class="game" data-category="puzzle">
+            <div class="game-image">🧠</div>
+            <div class="game-info">
+                <h3>Memory Game</h3>
+                <p>Match pairs of hidden cards.</p>
+                <button class="play" onclick="location.href='games/memory.html'">
+                    Play
+                </button>
+            </div>
+        </article>
+
+        <article class="game" data-category="arcade">
+            <div class="game-image">🚀</div>
+            <div class="game-info">
+                <h3>Space Shooter</h3>
+                <p>Defend yourself in space.</p>
+                <button class="play" onclick="location.href='games/shooter.html'">
+                    Play
+                </button>
+            </div>
+        </article>
+
+    </section>
+
+    <p class="empty" id="empty">No games found.</p>
+
+</main>
+
+<footer>
+    MyTestWebsite © 2026
+</footer>
+
+<script>
+const search = document.getElementById("search");
+const games = [...document.querySelectorAll(".game")];
+const buttons = document.querySelectorAll(".categories button");
+const empty = document.getElementById("empty");
+
+let category = "all";
+
+function filterGames() {
+    const query = search.value.toLowerCase();
+    let visible = 0;
+
+    games.forEach(game => {
+        const matchesName =
+            game.querySelector("h3").textContent.toLowerCase().includes(query);
+
+        const matchesCategory =
+            category === "all" || game.dataset.category === category;
+
+        const show = matchesName && matchesCategory;
+
+        game.style.display = show ? "" : "none";
+
+        if (show) visible++;
+    });
+
+    empty.style.display = visible ? "none" : "block";
+}
+
+search.addEventListener("input", filterGames);
+
+buttons.forEach(button => {
+    button.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        button.classList.add("active");
+
+        category = button.dataset.category;
+        filterGames();
+    });
+});
+</script>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+    getAuth,
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+    getFirestore,
+    doc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyD5XYNYNEs-TjqdYH8ptJuUVlF3r6m5JTE",
+    authDomain: "mytestwebsite6767.firebaseapp.com",
+    projectId: "mytestwebsite6767",
+    storageBucket: "mytestwebsite6767.firebasestorage.app",
+    messagingSenderId: "836661798556",
+    appId: "1:836661798556:web:f63793453618f438ba6f59",
+    measurementId: "G-XSF0D7TY02"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+onAuthStateChanged(auth, async user => {
+    if (!user) {
+        location.replace("login.html");
+        return;
+    }
+
+    try {
+        const profile = await getDoc(doc(db, "users", user.uid));
+
+        if (!profile.exists()) {
+            await signOut(auth);
+            location.replace("login.html");
+            return;
+        }
+
+        document.getElementById("username").textContent =
+            "@" + profile.data().username;
+
+    } catch (error) {
+        console.error(error);
+        document.getElementById("username").textContent =
+            "Account";
+    }
+});
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+    await signOut(auth);
+    location.replace("index.html");
+});
+</script>
+
+</body>
+</html>
