@@ -5,13 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Create Account</title>
-
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
     font-family: Arial, sans-serif;
@@ -19,12 +14,13 @@ body {
     color: white;
     min-height: 100vh;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    padding: 20px;
 }
 
 .container {
-    width: 90%;
+    width: 100%;
     max-width: 400px;
     padding: 35px;
     background: #14141e;
@@ -32,14 +28,11 @@ body {
     border-radius: 16px;
 }
 
-h1 {
-    text-align: center;
-    margin-bottom: 10px;
-}
+h1 { text-align: center; margin-bottom: 10px; }
 
 .subtitle {
-    color: #9292a5;
     text-align: center;
+    color: #9292a5;
     margin-bottom: 30px;
 }
 
@@ -60,9 +53,7 @@ input {
     outline: none;
 }
 
-input:focus {
-    border-color: #7777ff;
-}
+input:focus { border-color: #7777ff; }
 
 button {
     width: 100%;
@@ -75,74 +66,116 @@ button {
     cursor: pointer;
 }
 
-button:hover {
-    background: #5555dd;
-}
+button:hover { background: #5555dd; }
+button:disabled { opacity: .6; cursor: wait; }
 
 .footer {
     text-align: center;
     margin-top: 22px;
     color: #9999aa;
     font-size: 14px;
+    line-height: 1.8;
 }
 
-a {
-    color: #8888ff;
-    text-decoration: none;
-}
+a { color: #8888ff; text-decoration: none; }
 
 #message {
     text-align: center;
     margin-top: 15px;
     font-size: 14px;
+    overflow-wrap: anywhere;
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
+    <h1>Create account</h1>
+    <p class="subtitle">Join us today.</p>
 
-<h1>Create account</h1>
-<p class="subtitle">Join us today.</p>
+    <form id="signupForm">
+        <label>Username</label>
+        <input id="username" type="text"
+            placeholder="Choose a username"
+            minlength="3" maxlength="20"
+            pattern="[A-Za-z0-9_]+"
+            autocomplete="username" required>
 
-<form id="signupForm">
+        <label>Email</label>
+        <input id="email" type="email"
+            placeholder="Enter your email"
+            autocomplete="email" required>
 
-<label>Username</label>
-<input type="text" id="username" placeholder="Enter username" required minlength="3">
+        <label>Password</label>
+        <input id="password" type="password"
+            placeholder="Create password"
+            minlength="8"
+            autocomplete="new-password" required>
 
-<label>Email</label>
-<input type="email" id="email" placeholder="Enter email" required>
+        <label>Confirm password</label>
+        <input id="confirmPassword" type="password"
+            placeholder="Confirm password"
+            autocomplete="new-password" required>
 
-<label>Password</label>
-<input type="password" id="password" placeholder="Create password" required minlength="8">
+        <button id="submitButton" type="submit">
+            Create account
+        </button>
+    </form>
 
-<label>Confirm password</label>
-<input type="password" id="confirmPassword" placeholder="Confirm password" required>
+    <p id="message"></p>
 
-<button type="submit">Create account</button>
-
-</form>
-
-<p id="message"></p>
-
-<div class="footer">
-Already have an account? <a href="login.html">Log in</a>
-<br><br>
-<a href="index.html">Back to home</a>
+    <div class="footer">
+        Already have an account?
+        <a href="login.html">Log in</a>
+        <br>
+        <a href="index.html">Back to home</a>
+    </div>
 </div>
 
-</div>
+<script type="module">
+import { initializeApp }
+    from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
-<script>
-document.getElementById("signupForm").addEventListener("submit", function(e) {
+import {
+    getAuth,
+    createUserWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+    getFirestore,
+    doc,
+    setDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyD5XYNYNEs-TjqdYH8ptJuUVlF3r6m5JTE",
+    authDomain: "mytestwebsite6767.firebaseapp.com",
+    projectId: "mytestwebsite6767",
+    storageBucket: "mytestwebsite6767.firebasestorage.app",
+    messagingSenderId: "836661798556",
+    appId: "1:836661798556:web:f63793453618f438ba6f59",
+    measurementId: "G-XSF0D7TY02"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const form = document.getElementById("signupForm");
+const message = document.getElementById("message");
+const button = document.getElementById("submitButton");
+
+form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    const username = document.getElementById("username").value;
-    const email = document.getElementById("email").value;
+    const username = document.getElementById("username")
+        .value.trim().toLowerCase();
+
+    const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
-    const confirmPassword = document.getElementById("confirmPassword").value;
-    const message = document.getElementById("message");
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
 
     if (password !== confirmPassword) {
         message.style.color = "#ff5555";
@@ -150,10 +183,67 @@ document.getElementById("signupForm").addEventListener("submit", function(e) {
         return;
     }
 
-    message.style.color = "#ffcc66";
-    message.textContent = "Sign-up UI works, but account creation needs a secure backend.";
-});
-</script>
+    if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+        message.style.color = "#ff5555";
+        message.textContent =
+            "Username must be 3-20 characters using letters, numbers or underscores.";
+        return;
+    }
 
+    button.disabled = true;
+    message.style.color = "#ffcc66";
+    message.textContent = "Creating your account...";
+
+    let userCredential = null;
+
+    try {
+        const internalEmail =
+            username + "@users.mytestwebsite6767.firebaseapp.com";
+
+        userCredential = await createUserWithEmailAndPassword(
+            auth,
+            internalEmail,
+            password
+        );
+
+        await setDoc(doc(db, "users", userCredential.user.uid), {
+            username: username,
+            contactEmail: email,
+            createdAt: serverTimestamp()
+        });
+
+        message.style.color = "#55dd88";
+        message.textContent = "Account created! Redirecting...";
+
+        window.location.replace("index.html");
+
+    } catch (error) {
+        if (userCredential) {
+            try {
+                await deleteUser(userCredential.user);
+            } catch (cleanupError) {
+                console.error(cleanupError);
+            }
+        }
+
+        const errors = {
+            "auth/email-already-in-use": "That username is already taken.",
+            "auth/weak-password": "Your password is too weak.",
+            "auth/invalid-email": "Invalid account address.",
+            "permission-denied": "Database permission denied. Check Firestore rules."
+        };
+
+        message.style.color = "#ff5555";
+        message.textContent =
+            errors[error.code] || error.message;
+
+        button.disabled = false;
+    }
+});
+
+// Import needed for cleanup after a failed profile write.
+import { deleteUser } from
+    "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+</script>
 </body>
 </html>
